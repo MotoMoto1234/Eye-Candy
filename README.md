@@ -1,8 +1,8 @@
 # Eye Candy
 
-[![Eye Candy 1.1.1](https://img.shields.io/badge/Eye%20Candy-1.1.1-435D8C?style=for-the-badge)](https://github.com/MotoMoto1234/Eye-Candy/releases)
-[![Foundry VTT 13.351](https://img.shields.io/badge/Foundry%20VTT-13.351-287D3C?style=for-the-badge&logo=foundryvirtualtabletop&logoColor=white)](#compatibility)
-[![D&D 5e 5.2.5](https://img.shields.io/badge/D%26D%205e-5.2.5-A12635?style=for-the-badge&logo=dungeonsanddragons&logoColor=white)](#compatibility)
+[![Eye Candy 2.0.0](https://img.shields.io/badge/Eye%20Candy-2.0.0-435D8C?style=for-the-badge)](https://github.com/MotoMoto1234/Eye-Candy/releases)
+[![Foundry VTT 14.371](https://img.shields.io/badge/Foundry%20VTT-14.371-287D3C?style=for-the-badge&logo=foundryvirtualtabletop&logoColor=white)](#compatibility)
+[![D&D 5e 6.1.2](https://img.shields.io/badge/D%26D%205e-6.1.2-A12635?style=for-the-badge&logo=dungeonsanddragons&logoColor=white)](#compatibility)
 
 [![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/motomoto0295)
 
@@ -14,9 +14,12 @@ Eye Candy gives Foundry VTT macros and automations an API for screen effects. Sh
 
 ## Compatibility
 
-- **Foundry VTT v13** with a minimum of **13.347**. Compatibility was checked against **13.351** source.
-- **D&D 5e 5.2.5** is the system version declared in the manifest.
-- **socketlib** is required. **Midi-QOL** and **Cauldron of Plentiful Resources** are optional ways to call the API from automations.
+| Eye Candy build | Foundry VTT | D&D 5e |
+| --- | --- | --- |
+| **2.0.0** | V14, starting with **14.371** | **6.1.2** |
+| **1.1.1** | V13, starting with **13.347** | **5.2.5** |
+
+Both builds require **socketlib**. The V14 runtime was tested with socketlib **1.1.4**. Macros can call Eye Candy directly or through an automation such as Midi-QOL.
 
 ## Installation
 
@@ -26,7 +29,9 @@ In Foundry Setup, open **Add-on Modules → Install Module** and paste the manif
 https://github.com/MotoMoto1234/Eye-Candy/releases/latest/download/module.json
 ```
 
-This installs the latest published release. For a manual install, extract `eye-candy.zip` into your Foundry User Data `Data/modules` directory. Enable **Eye Candy** and **socketlib** in your world.
+The manifest URL follows the latest published release. For a world staying on V13, use the **1.1.1** package. When upgrading an existing Eye Candy world to V14, use **2.0.0**. Existing macros, saved scene effects, and client preferences use the same API and storage keys.
+
+For a manual install, extract the matching `eye-candy.zip` into your Foundry User Data `Data/modules` directory, then enable **Eye Candy** and **socketlib** in your world. In the 2.0.0 install, open `Data/modules/eye-candy/README.md` for this guide. The linked [macro API guide](API.md) and [changelog](CHANGELOG.md) are in the same folder.
 
 If you are switching from Fluid Canvas or its v13 port, disable the previous module to avoid overlapping effects. Eye Candy stores settings and persistent effects in its own namespace. Recreate saved effects through the Eye Candy API if needed.
 
@@ -60,13 +65,13 @@ Access local methods through `EyeCandy` or `game.modules.get("eye-candy").api`. 
 
 Each user can opt out in **Module Settings → Eye Candy**. On a client with core Photosensitivity Mode enabled, Eye Candy defaults to disabled. An explicitly saved Eye Candy preference takes precedence. Reload after changing the core Photosensitivity setting to reevaluate the default.
 
-Pass the intended scene ID when asking the GM to toggle or reset a persistent effect, since that GM may be viewing a different scene. Use `reset` to clear saved effects, or `stop` to stop playback on your client until the next refresh.
+Pass the intended scene ID when asking the GM to toggle or reset a persistent effect, since that GM may be viewing a different scene. Use `reset` to switch off the scene's saved effects. Use `stop` to end local playback until the next refresh.
 
 Canvas transforms do not remap pointer coordinates. One short canvas transform and one halo can play at the same time. Effects from other modules that animate the same canvas properties may overlap.
 
 ## Development
 
-Run the automated tests from the repository root.
+Run the automated tests from the V14 workspace root.
 
 ```sh
 node --test "Test Scripts/eyeCandy.test.cjs"
@@ -74,7 +79,9 @@ node --test "Test Scripts/eyeCandy.test.cjs"
 
 The tests use mocked Foundry, browser, and socket objects to cover registration, recipients, scene scope, persistence, opt-out, and animation cleanup.
 
-To build release assets, run `python tools/build_release.py`. The builder validates the release metadata and writes `dist/eye-candy.zip` and `dist/module.json`. Attach both files to the GitHub release whose tag matches the manifest version.
+The two-client test runs against the portable V14 installation. Start the `eye-candy-v14-test` world on local port 31826 with the release installed. With Playwright and Chrome available, run `node "Test Scripts/eyeCandyWorld.cjs"` from the workspace root. It logs in as the test GM and creates a temporary player and scene for playback and persistence checks.
+
+To build release assets, run `python Tools/eye-candy/build_release.py`. The builder validates the release metadata and writes `eye-candy.zip` and `module.json` to `Modules/Releases/eye-candy/2.0.0/`. Attach both files to the GitHub release whose tag matches the manifest version.
 
 ## Credits and license
 
