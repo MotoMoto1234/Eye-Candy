@@ -1,0 +1,48 @@
+{
+    "id": "eye-candy",
+    "title": "Eye Candy",
+    "description": "Screen effects for macros and automations on Foundry VTT V14 and D&D 5e.",
+    "version": "2.0.0",
+    "compatibility": {
+        "verified": "14.371",
+        "maximum": "14",
+        "minimum": "14.371"
+    },
+    "authors": [
+        {
+            "name": "MotoMoto1234",
+            "url": "https://github.com/MotoMoto1234",
+            "flags": {}
+        }
+    ],
+    "esmodules": [
+        "scripts/eyeCandy.js"
+    ],
+    "relationships": {
+        "requires": [
+            {
+                "id": "socketlib",
+                "type": "module"
+            }
+        ],
+        "systems": [
+            {
+                "compatibility": {
+                    "verified": "6.1.2",
+                    "maximum": "6.1.2",
+                    "minimum": "6.1.2"
+                },
+                "id": "dnd5e",
+                "type": "system"
+            }
+        ]
+    },
+    "socket": true,
+    "license": "LICENSE",
+    "styles": [
+        "styles/eyeCandy.css"
+    ],
+    "url": "https://github.com/MotoMoto1234/Eye-Candy",
+    "manifest": "https://github.com/MotoMoto1234/Eye-Candy/releases/latest/download/module.json",
+    "download": "https://github.com/MotoMoto1234/Eye-Candy/releases/download/v2.0.0/eye-candy.zip"
+}
